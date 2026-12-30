@@ -1,0 +1,84 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <AssemblyName>SeventysCameraSettingsMod</AssemblyName>
+    <RootNamespace>SeventysCameraSettingsMod</RootNamespace>
+    <Version>2.2.0</Version>
+    <Nullable>disable</Nullable>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <NoWarn>CS0618;CS0649;CS0169</NoWarn>
+    <DebugType>none</DebugType>
+    <Optimize>true</Optimize>
+
+    <!-- Override these paths for a different machine. -->
+    <BepInExCorePath Condition="'$(BepInExCorePath)' == ''">$(MSBuildThisFileDirectory)libs\BepInEx\core</BepInExCorePath>
+    <GameManagedPath Condition="'$(GameManagedPath)' == ''">C:\Program Files (x86)\Steam\steamapps\common\Gorilla Tag\Gorilla Tag_Data\Managed</GameManagedPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="BepInEx">
+      <HintPath>$(BepInExCorePath)\BepInEx.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="0Harmony">
+      <HintPath>$(BepInExCorePath)\0Harmony.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+
+    <Reference Include="Assembly-CSharp">
+      <HintPath>$(GameManagedPath)\Assembly-CSharp.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Assembly-CSharp-firstpass">
+      <HintPath>$(GameManagedPath)\Assembly-CSharp-firstpass.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+
+    <Reference Include="Unity.InputSystem">
+      <HintPath>$(GameManagedPath)\Unity.InputSystem.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+
+    <Reference Include="Photon3Unity3D">
+      <HintPath>$(GameManagedPath)\Photon3Unity3D.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="PhotonRealtime">
+      <HintPath>$(GameManagedPath)\PhotonRealtime.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="PhotonUnityNetworking">
+      <HintPath>$(GameManagedPath)\PhotonUnityNetworking.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+
+    <Reference Include="$(GameManagedPath)\UnityEngine.dll" Private="false" />
+    <Reference Include="$(GameManagedPath)\UnityEngine.CoreModule.dll" Private="false" />
+    <Reference Include="$(GameManagedPath)\UnityEngine.AssetBundleModule.dll" Private="false" />
+    <Reference Include="$(GameManagedPath)\UnityEngine.AudioModule.dll" Private="false" />
+    <Reference Include="$(GameManagedPath)\UnityEngine.AnimationModule.dll" Private="false" />
+    <Reference Include="$(GameManagedPath)\UnityEngine.DirectorModule.dll" Private="false" />
+    <Reference Include="$(GameManagedPath)\UnityEngine.IMGUIModule.dll" Private="false" />
+    <Reference Include="$(GameManagedPath)\UnityEngine.InputLegacyModule.dll" Private="false" />
+    <Reference Include="$(GameManagedPath)\UnityEngine.JSONSerializeModule.dll" Private="false" />
+    <Reference Include="$(GameManagedPath)\UnityEngine.PhysicsModule.dll" Private="false" />
+    <Reference Include="$(GameManagedPath)\UnityEngine.TextRenderingModule.dll" Private="false" />
+    <Reference Include="$(GameManagedPath)\UnityEngine.UIModule.dll" Private="false" />
+    <Reference Include="$(GameManagedPath)\UnityEngine.UI.dll" Private="false" />
+    <Reference Include="$(GameManagedPath)\UnityEngine.ImageConversionModule.dll" Private="false" />
+    <Reference Include="$(GameManagedPath)\UnityEngine.ParticleSystemModule.dll" Private="false" />
+    <Reference Include="$(GameManagedPath)\UnityEngine.VideoModule.dll" Private="false" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Assets\scsm" LogicalName="SeventysCameraSettingsMod.Assets.scsm" />
+  </ItemGroup>
+
+  <Target Name="CopyToBuildOutput" AfterTargets="Build">
+    <Message Importance="high" Text="Plugin DLL: $(TargetDir)$(AssemblyName).dll" />
+  </Target>
+
+</Project>
